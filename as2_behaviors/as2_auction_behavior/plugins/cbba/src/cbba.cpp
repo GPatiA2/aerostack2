@@ -227,6 +227,12 @@ void Plugin::on_auction_items_received(
   AuctionBehaviorPluginBase::on_auction_items_received(msg, agent_id);
 
   node_ptr_->get_parameter("bundle_size", bundle_size_);
+  if (bundle_size_ <= 0) {
+    // Canonical CBBA capacity: L_t = ceil(M / K), so the bundle cap alone
+    // balances the load and every task fits in a single round.
+    const size_t n_agents = std::max<size_t>(1, participants_.size());
+    bundle_size_ = static_cast<int>((auction_items_.size() + n_agents - 1) / n_agents);
+  }
   bundle_size_ = std::max(1, bundle_size_);
   round_cap_ = bundle_size_;   // grows by bundle_size_ each round
   node_ptr_->get_parameter("workload_weight", workload_weight_);

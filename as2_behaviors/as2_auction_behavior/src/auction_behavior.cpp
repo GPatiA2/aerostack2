@@ -33,6 +33,7 @@
  ********************************************************************************************/
 
 #include <algorithm>
+#include <cstdio>
 #include <memory>
 #include <string>
 #include <vector>
@@ -287,6 +288,10 @@ as2_behavior::ExecutionStatus AuctionBehavior::on_run(
     result_msg->winners = res.winners;
     result_msg->elements = res.elements;
     result_ = res;
+    route_.clear();
+    for (const auto & item : auction_plugin_->get_feedback().items) {
+      route_.push_back(item.name);
+    }
     started = false;
     return as2_behavior::ExecutionStatus::SUCCESS;
   }
@@ -325,6 +330,10 @@ as2_behavior::ExecutionStatus AuctionBehavior::on_run(
   result_msg->winners = res.winners;
   result_msg->elements = res.elements;
   result_ = res;
+  route_.clear();
+  for (const auto & item : auction_plugin_->get_feedback().items) {
+    route_.push_back(item.name);
+  }
   started = false;
   return as2_behavior::ExecutionStatus::SUCCESS;
 }
@@ -352,6 +361,7 @@ void AuctionBehavior::on_execution_end(const as2_behavior::ExecutionStatus & sta
     }
     RCLCPP_INFO(this->get_logger(), "=====================================");
     publish_results_to_kb(result_);
+    publish_route_to_kb();
     this->kb_interface_.remove_fact(
       strip_ros_ns(this->get_namespace()), "auctionStatus", "started");
     this->kb_interface_.add_fact(
@@ -361,6 +371,24 @@ void AuctionBehavior::on_execution_end(const as2_behavior::ExecutionStatus & sta
     // monitors are not left waiting for a completion that will never come.
     this->kb_interface_.remove_fact(
       strip_ros_ns(this->get_namespace()), "auctionStatus", "started");
+  }
+}
+
+void AuctionBehavior::publish_route_to_kb()
+{
+  // <item> pathRank "<auction seq><position>": zero-padded so lexicographic order
+  // is route order, with earlier auctions' routes first. kb_handlers use it to
+  // follow the allocator's route instead of re-sorting (route_order: allocator).
+  ++auction_seq_;
+  std::vector<as2::KBInterface::Triple> facts;
+  facts.reserve(route_.size());
+  for (size_t k = 0; k < route_.size(); ++k) {
+    char rank[32];
+    std::snprintf(rank, sizeof(rank), "%06d%06zu", auction_seq_, k);
+    facts.emplace_back(route_[k], "pathRank", "\"" + std::string(rank) + "\"");
+  }
+  if (!facts.empty()) {
+    kb_interface_.add_facts(facts);
   }
 }
 

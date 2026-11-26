@@ -94,12 +94,17 @@ private:
   bool converged_feedback_sent_{false};
 
   std::string auction_id_;
+  // This agent's route in the allocator's own order (plugin feedback), captured
+  // before the plugin resets, and a per-node auction counter used to rank routes.
+  std::vector<std::string> route_;
+  int auction_seq_{0};
 
   rclcpp_action::Client<as2_msgs::action::Auction>::SharedPtr self_action_client_;
 
   rclcpp::Subscription<geometry_msgs::msg::PoseStamped>::SharedPtr pose_sub_;
 
   void publish_results_to_kb(const ResultT & result);
+  void publish_route_to_kb();
 
   bool on_activate(std::shared_ptr<const GoalT> goal) override;
   bool on_modify(std::shared_ptr<const GoalT> goal) override;
