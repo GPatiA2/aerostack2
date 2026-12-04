@@ -2,6 +2,7 @@
 #include "as2_behaviors_collision_avoidance/path_geometry.hpp"
 #include <pluginlib/class_list_macros.hpp>
 #include <algorithm>
+#include <chrono>
 #include <deque>
 #include <mutex>
 #include <set>
@@ -31,6 +32,12 @@ public:
     ca_     = ca;
     own_id_ = own_id;
     state_  = "IDLE";
+    // Each request is sent once; if it (or its grant) is lost, e.g. it reaches a
+    // peer while that peer's last behavior is shutting down, the requester waits
+    // forever. Re-send to the peers that have not granted yet. A duplicate is
+    // harmless: grants for an old req_id or a non-requesting state are ignored.
+    resend_timer_ = node_->create_wall_timer(
+      std::chrono::seconds(1), [this]() {resend_pending();});
   }
 
   // ── Called by server when the action goal is accepted ───────────────────────
@@ -63,6 +70,7 @@ public:
     for (const auto & peer : pending_peers_) {
       ca_->forward_IA_msg<Request>(msg, "ca_lock_request", {peer});
     }
+    last_request_time_ = std::chrono::steady_clock::now();
   }
 
   // ── Called by server on action cancel / deactivate ──────────────────────────
@@ -212,6 +220,30 @@ private:
     ca_->forward_IA_msg<Grant>(g, "ca_lock_grant", {to});
   }
 
+  void resend_pending()
+  {
+    std::lock_guard<std::mutex> lk(mu_);
+    if (state_ != "REQUESTING") return;
+    if (std::chrono::steady_clock::now() - last_request_time_ < kResendAfter) return;
+    Request msg;
+    msg.header.stamp = node_->now();
+    msg.requester_id = own_id_;
+    msg.req_id       = req_id_;
+    msg.path         = own_path_;
+    std::vector<std::string> missing;
+    for (const auto & peer : pending_peers_) {
+      if (!grants_received_.count(peer)) {
+        ca_->forward_IA_msg<Request>(msg, "ca_lock_request", {peer});
+        missing.push_back(peer);
+      }
+    }
+    last_request_time_ = std::chrono::steady_clock::now();
+    if (!missing.empty()) {
+      RCLCPP_WARN(node_->get_logger(), "Re-sending lock request %u to %zu peer(s) without grant",
+                  req_id_, missing.size());
+    }
+  }
+
   void flush_deferred_locked()
   {
     for (const auto & d : deferred_) {
@@ -245,6 +277,10 @@ private:
   std::set<std::string>                      grants_received_;
   std::unordered_map<std::string, std::vector<PoseWithID>> peer_held_paths_;
   std::deque<DeferredReq>                    deferred_;
+
+  static constexpr std::chrono::seconds kResendAfter{5};
+  std::chrono::steady_clock::time_point last_request_time_{};
+  rclcpp::TimerBase::SharedPtr resend_timer_;
 };
 
 }  // namespace pairwise_path_lock_plugin
