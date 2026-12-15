@@ -277,7 +277,9 @@ void GoToBehavior::on_execution_end(const as2_behavior::ExecutionStatus & state)
         // Goal was aborted or cancelled (e.g. STOP during flight) — do not write "finished"
         // so the recovery handler can correctly identify this waypoint as unvisited.
         RCLCPP_INFO(
-          this->get_logger(), "GoToBehavior: %s aborted/cancelled — clearing started, NOT marking finished", goto_subject.c_str());
+          this->get_logger(),
+          "GoToBehavior: %s aborted/cancelled — clearing started, NOT marking finished",
+          goto_subject.c_str());
       }
     }
   }
