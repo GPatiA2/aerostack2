@@ -42,7 +42,7 @@
 #include <geometry_msgs/msg/pose_stamped.hpp>
 
 
-#include "as2_ca/ca_gateway_client.hpp"
+#include "as2_swarmlink/swarmlink_client.hpp"
 #include "as2_behavior/behavior_server.hpp"
 #include "as2_msgs/action/auction.hpp"
 #include "rclcpp_action/rclcpp_action.hpp"
@@ -77,7 +77,7 @@ private:
   FeedbackT feedback_;
   ResultT result_;
 
-  as2_ca::CAGatewayClient client_;
+  as2_swarmlink::As2SwarmLinkClient client_;
 
   bool started;
   bool is_participant_{false};

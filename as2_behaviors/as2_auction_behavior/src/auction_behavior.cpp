@@ -38,7 +38,7 @@
 #include <string>
 #include <vector>
 
-#include "as2_ca/ca_gateway_client.hpp"
+#include "as2_swarmlink/swarmlink_client.hpp"
 #include "as2_auction_behavior/auction_behavior.hpp"
 #include "rclcpp_action/rclcpp_action.hpp"
 #include "as2_msgs/msg/auction_item_array.hpp"
@@ -218,7 +218,7 @@ bool AuctionBehavior::on_activate(std::shared_ptr<const GoalT> goal)
     RCLCPP_INFO(
       this->get_logger(), "Forwarding StartAuction to %zu other bidders%s",
       other_bidders.size(), auctioneer_only_ ? " (auctioneer-only, not bidding)" : "");
-    client_.forward_IA_msg<as2_msgs::msg::StartAuction>(
+    client_.forward_ia_msg<as2_msgs::msg::StartAuction>(
       start_msg, "auction_item_array", other_bidders);
     auction_plugin_->on_activate(goal);
   }

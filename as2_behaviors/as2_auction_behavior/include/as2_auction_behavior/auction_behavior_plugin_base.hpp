@@ -45,7 +45,7 @@
 #include <as2_behavior/behavior_utils.hpp>
 
 #include "as2_core/state_interface.hpp"
-#include "as2_ca/ca_gateway_client.hpp"
+#include "as2_swarmlink/swarmlink_client.hpp"
 #include "as2_auction_behavior/auction_item_plugin_base.hpp"
 #include "as2_msgs/action/auction.hpp"
 #include "as2_msgs/msg/auction_item_array.hpp"
@@ -63,7 +63,7 @@ public:
   virtual ~AuctionBehaviorPluginBase() = default;
   virtual void initialize(
     as2::Node * node_ptr,
-    as2_ca::CAGatewayClient & client)
+    as2_swarmlink::As2SwarmLinkClient & client)
   {
     state_interface_ = StateInterface();
     node_ptr->declare_parameter<std::vector<std::string>>(
@@ -118,7 +118,7 @@ public:
       rclcpp::get_logger("AuctionBehaviorPluginBase"),
       "Sending bid claiming %zu task(s) [%s] to %zu participant(s)",
       bid.name.size(), claimed_tasks.c_str(), participants_.size());
-    client_.forward_IA_msg<as2_msgs::msg::Bid>(bid, "bid", participants_);
+    client_.forward_ia_msg<as2_msgs::msg::Bid>(bid, "bid", participants_);
   }
 
   void on_bid_received(
@@ -181,7 +181,7 @@ public:
 protected:
   AuctionBehaviorPluginBase() = default;
   StateInterface state_interface_;
-  as2_ca::CAGatewayClient client_;
+  as2_swarmlink::As2SwarmLinkClient client_;
   std::vector<std::shared_ptr<AuctionItemPluginBase>> auction_items_;
   std::shared_ptr<AuctionItemPluginBase> item_plugin_;
   std::vector<std::string> participants_;

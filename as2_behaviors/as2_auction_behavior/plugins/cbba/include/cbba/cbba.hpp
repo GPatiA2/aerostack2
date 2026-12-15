@@ -120,7 +120,7 @@ public:
   // on_auction_items_received() reads them via get_parameter().
   void initialize(
     as2::Node * node_ptr,
-    as2_ca::CAGatewayClient & client) override
+    as2_swarmlink::As2SwarmLinkClient & client) override
   {
     AuctionBehaviorPluginBase::initialize(node_ptr, client);
     node_ptr->declare_parameter("bundle_size", 1);

@@ -27,7 +27,7 @@ set(PROJECT_DEPENDENCIES
   as2_behavior
   geometry_msgs
   visualization_msgs
-  as2_ca
+  as2_swarmlink
 )
 
 # find_package(backward_ros REQUIRED)
