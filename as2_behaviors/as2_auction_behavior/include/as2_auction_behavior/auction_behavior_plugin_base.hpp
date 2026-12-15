@@ -35,6 +35,7 @@
 #ifndef AS2_AUCTION_BEHAVIOR__AUCTION_BEHAVIOR_PLUGIN_BASE_HPP_
 #define AS2_AUCTION_BEHAVIOR__AUCTION_BEHAVIOR_PLUGIN_BASE_HPP_
 
+#include <map>
 #include <memory>
 #include <string>
 #include <unordered_map>
@@ -186,7 +187,6 @@ protected:
   std::vector<std::string> participants_;
   std::string namespace_;
   as2::Node * node_ptr_;
-
 };
 
 }  // namespace as2_auction_behavior
