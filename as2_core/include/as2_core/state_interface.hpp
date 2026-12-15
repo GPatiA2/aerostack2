@@ -42,7 +42,8 @@
 #include <unordered_map>
 #include <utility>
 
-#include "as2_core/node.hpp"
+#include "rclcpp/logging.hpp"
+#include "rclcpp/node.hpp"
 #include "as2_core/names/topics.hpp"
 #include "rclcpp/subscription.hpp"
 #include "geometry_msgs/msg/pose_stamped.hpp"
