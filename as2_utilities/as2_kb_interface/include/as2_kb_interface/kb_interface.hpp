@@ -32,8 +32,8 @@
  *  \authors    Guillermo GP-Lenza
  ********************************************************************************************/
 
-#ifndef AS2_CORE__KB_INTERFACE_HPP_
-#define AS2_CORE__KB_INTERFACE_HPP_
+#ifndef AS2_KB_INTERFACE__KB_INTERFACE_HPP_
+#define AS2_KB_INTERFACE__KB_INTERFACE_HPP_
 
 #include <functional>
 #include <string>
@@ -112,4 +112,4 @@ private:
 
 }  // namespace as2
 
-#endif  // AS2_CORE__KB_INTERFACE_HPP_
+#endif  // AS2_KB_INTERFACE__KB_INTERFACE_HPP_

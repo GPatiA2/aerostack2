@@ -40,7 +40,8 @@
 GoToBehavior::GoToBehavior(const rclcpp::NodeOptions & options)
 : as2_behavior::BehaviorServer<as2_msgs::action::GoToWaypoint>(
     as2_names::actions::behaviors::gotowaypoint,
-    options)
+    options),
+  kb_interface_(this)
 {
   loader_ = std::make_shared<pluginlib::ClassLoader<go_to_base::GoToBase>>(
     "as2_behaviors_motion",

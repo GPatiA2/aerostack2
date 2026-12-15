@@ -20,6 +20,7 @@ set(PROJECT_DEPENDENCIES
   rclcpp
   rclcpp_action
   as2_core
+  as2_kb_interface
   as2_msgs
   std_srvs
   as2_behavior

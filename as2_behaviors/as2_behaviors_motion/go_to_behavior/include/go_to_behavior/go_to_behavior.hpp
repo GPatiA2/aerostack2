@@ -50,6 +50,7 @@
 #include "as2_core/names/actions.hpp"
 #include "as2_core/names/topics.hpp"
 #include "as2_core/utils/tf_utils.hpp"
+#include "as2_kb_interface/kb_interface.hpp"
 #include "as2_msgs/action/go_to_waypoint.hpp"
 #include "as2_msgs/msg/platform_info.hpp"
 #include "go_to_base.hpp"
@@ -82,6 +83,7 @@ public:
   void on_execution_end(const as2_behavior::ExecutionStatus & state) override;
 
 private:
+  as2::KBInterface kb_interface_;  // goto_N to/status facts read by the KB monitor
   std::string base_link_frame_id_;
   std::shared_ptr<pluginlib::ClassLoader<go_to_base::GoToBase>> loader_;
   std::shared_ptr<go_to_base::GoToBase> go_to_plugin_;

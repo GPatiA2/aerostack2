@@ -42,6 +42,7 @@
 #include <geometry_msgs/msg/pose_stamped.hpp>
 
 
+#include "as2_kb_interface/kb_interface.hpp"
 #include "as2_swarmlink/swarmlink_client.hpp"
 #include "as2_behavior/behavior_server.hpp"
 #include "as2_msgs/action/auction.hpp"
@@ -78,6 +79,7 @@ private:
   ResultT result_;
 
   as2_swarmlink::As2SwarmLinkClient client_;
+  as2::KBInterface kb_interface_;  // auction status and assignment facts
 
   bool started;
   bool is_participant_{false};

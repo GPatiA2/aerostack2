@@ -42,7 +42,7 @@
 #include "rclcpp/node.hpp"
 #include "std_msgs/msg/string.hpp"
 #include <nlohmann/json.hpp>
-#include "as2_core/kb_interface.hpp"
+#include "as2_kb_interface/kb_interface.hpp"
 #include "kb_msgs/srv/query.hpp"
 
 using json = nlohmann::json;

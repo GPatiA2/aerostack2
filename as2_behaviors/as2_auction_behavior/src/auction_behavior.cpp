@@ -58,7 +58,7 @@ std::string strip_ros_ns(const std::string & ns)
 AuctionBehavior::~AuctionBehavior() {}
 
 AuctionBehavior::AuctionBehavior(const rclcpp::NodeOptions & options)
-: BehaviorServer("AuctionBehavior", options), client_(this)
+: BehaviorServer("AuctionBehavior", options), client_(this), kb_interface_(this)
 {
   started = false;
   behavior_name_ = "auction_behavior";
