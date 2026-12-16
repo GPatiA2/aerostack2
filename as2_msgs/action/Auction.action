@@ -1,0 +1,16 @@
+# Run a distributed auction that allocates items (tasks) among agents
+
+# Goal
+string name               # Auction name
+AuctionItem[] elements    # Items to allocate
+string type               # Item plugin that interprets the items, e.g. "coordinate_item"
+string[] bidders          # Agents taking part, including this one
+---
+# Result
+string[] winners          # Winner of each item; winners[i] is assigned elements[i]
+AuctionItem[] elements    # Allocated items
+---
+# Feedback
+string[] assignees        # Current winner of each item
+AuctionItem[] items       # Items
+float64[] amounts         # Current winning bid of each item
